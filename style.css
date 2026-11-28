@@ -181,3 +181,81 @@ body {
   .frame__img, .caption { transition-duration: 1ms; transform: none; }
   .intro__hint { animation: none; }
 }
+
+/* ---------- Effekte (effects.js) ---------- */
+.fx-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 50;
+}
+
+/* Luftballons: steigen von unten nach oben durchs Bild */
+.balloon {
+  position: absolute;
+  bottom: -160px;
+  border-radius: 50% 50% 48% 52% / 45% 45% 55% 55%;
+  background:
+    radial-gradient(circle at 32% 28%, rgba(255,255,255,.55) 0 12%, transparent 13%),
+    var(--farbe);
+  box-shadow: inset -6px -10px 18px rgba(0,0,0,.12);
+  opacity: 0;
+  animation: balloon-rise var(--dauer) ease-in var(--delay) forwards;
+}
+.balloon::before { /* Knoten */
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -6px;
+  transform: translateX(-50%);
+  border: 5px solid transparent;
+  border-bottom-color: var(--farbe);
+}
+.balloon::after { /* Schnur */
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  width: 1px;
+  height: 90px;
+  background: rgba(58, 42, 42, .35);
+}
+@keyframes balloon-rise {
+  0%   { opacity: 0; transform: translate(0, 0) rotate(-4deg); }
+  8%   { opacity: .95; }
+  50%  { transform: translate(var(--sway), -60vh) rotate(4deg); }
+  90%  { opacity: .95; }
+  100% { opacity: 0; transform: translate(0, calc(-100vh - 260px)) rotate(-3deg); }
+}
+
+/* Konfetti: fällt von oben herab */
+.confetti {
+  position: absolute;
+  top: -20px;
+  opacity: 0;
+  animation: confetti-fall var(--dauer) cubic-bezier(.25,.6,.5,1) var(--delay) forwards;
+}
+@keyframes confetti-fall {
+  0%   { opacity: 1; transform: translate(0, 0) rotate(0); }
+  85%  { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--drift), 105vh) rotate(var(--dreh)); }
+}
+
+/* Herzen: steigen im Abschluss-Bereich auf */
+.outro { position: relative; overflow: hidden; }
+.outro h2, .outro p { position: relative; z-index: 1; }
+.heart {
+  position: absolute;
+  bottom: -40px;
+  line-height: 1;
+  pointer-events: none;
+  opacity: 0;
+  animation: heart-rise var(--dauer) ease-out forwards;
+}
+@keyframes heart-rise {
+  0%   { opacity: 0; transform: translate(0, 0) scale(.6); }
+  15%  { opacity: .9; }
+  50%  { transform: translate(var(--sway), -45vh) scale(1); }
+  100% { opacity: 0; transform: translate(0, -85vh) scale(1.1); }
+}
