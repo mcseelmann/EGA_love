@@ -46,7 +46,7 @@ const slides = [
     text: "",
   },
   {
-    bild: "img/09.jpg",
+    bild: "img/09.JPG",
     titel: "Du und ich 💑",
     text: "",
   },
