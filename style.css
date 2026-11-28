@@ -1,0 +1,183 @@
+/* ---------- Farben & Grundwerte (hier anpassen) ---------- */
+:root {
+  --bg: #fbf6f2;
+  --ink: #3a2a2a;
+  --muted: #8a7470;
+  --accent: #c8566b;
+  --serif: "Cormorant Garamond", Georgia, serif;
+  --sans: "Inter", system-ui, sans-serif;
+  --fade: 700ms;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-weight: 300;
+  line-height: 1.6;
+}
+
+/* ---------- Intro ---------- */
+.intro {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2rem;
+}
+.intro__kicker {
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  font-size: .8rem;
+  color: var(--muted);
+  margin-bottom: 1.5rem;
+}
+.intro__title {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(2.4rem, 7vw, 5rem);
+  line-height: 1.1;
+}
+.intro__title em { color: var(--accent); }
+.intro__hint {
+  margin-top: 3rem;
+  font-size: .9rem;
+  color: var(--muted);
+  animation: bob 2s ease-in-out infinite;
+}
+@keyframes bob { 50% { transform: translateY(6px); } }
+
+/* ---------- Scroll-Geschichte ---------- */
+/* Die Höhe von .story wird per JS gesetzt (Anzahl Slides × 100vh). */
+.story { position: relative; }
+
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  justify-items: center;
+  gap: 1.5rem;
+  padding: 6vh 1.5rem 8vh;
+}
+
+/* Bildrahmen: alle Bilder liegen übereinander, nur das aktive ist sichtbar */
+.frame {
+  position: relative;
+  width: min(90vw, 720px);
+  height: 100%;
+  min-height: 0;
+}
+.frame__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 14px;
+  box-shadow: 0 20px 50px -20px rgba(58, 42, 42, .35);
+  opacity: 0;
+  transform: scale(1.04);
+  transition: opacity var(--fade) ease, transform calc(var(--fade) * 2) ease;
+}
+.frame__img.is-active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Platzhalter, falls ein Bild (noch) fehlt */
+.frame__img.is-missing {
+  background: linear-gradient(135deg, #f3d9dc, #e9c2a6);
+  object-position: -9999px; /* kaputtes Bild-Icon verstecken */
+}
+
+/* Texte unter dem Bild */
+.captions {
+  position: relative;
+  width: min(90vw, 620px);
+  min-height: 8.5rem;
+  text-align: center;
+}
+.caption {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity var(--fade) ease, transform var(--fade) ease;
+  pointer-events: none;
+}
+.caption.is-active {
+  opacity: 1;
+  transform: none;
+}
+.caption__title {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: clamp(1.5rem, 4vw, 2.2rem);
+  margin-bottom: .4rem;
+}
+.caption__text { color: var(--muted); }
+
+/* Fortschrittspunkte rechts */
+.dots {
+  position: absolute;
+  right: 1.25rem;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: .6rem;
+}
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 0;
+  background: var(--muted);
+  opacity: .3;
+  cursor: pointer;
+  transition: opacity .3s, transform .3s, background .3s;
+}
+.dot.is-active {
+  background: var(--accent);
+  opacity: 1;
+  transform: scale(1.5);
+}
+
+/* ---------- Outro ---------- */
+.outro {
+  min-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2rem;
+}
+.outro h2 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(2.2rem, 6vw, 4rem);
+  color: var(--accent);
+}
+.outro p { color: var(--muted); margin-top: 1rem; }
+
+/* ---------- Handy ---------- */
+@media (max-width: 600px) {
+  .dots { right: .5rem; }
+  .captions { min-height: 10rem; }
+}
+
+/* Weniger Bewegung, wenn im System so eingestellt */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .frame__img, .caption { transition-duration: 1ms; transform: none; }
+  .intro__hint { animation: none; }
+}

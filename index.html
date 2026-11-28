@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alles Gute zum Geburtstag ♥</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- 1) Begrüßung -->
+  <header class="intro">
+    <p class="intro__kicker">29. November 2026</p>
+    <h1 class="intro__title">Alles Gute zum Geburtstag,<br><em>mein Schatz</em></h1>
+    <p class="intro__hint">Scroll nach unten ↓</p>
+  </header>
+
+  <!-- 2) Scroll-Geschichte: Bild bleibt stehen, Inhalt wechselt beim Scrollen.
+          Die Slides werden aus script.js (Liste "slides") erzeugt. -->
+  <section class="story" id="story">
+    <div class="stage">
+      <div class="frame" id="frame"></div>
+      <div class="captions" id="captions"></div>
+      <nav class="dots" id="dots" aria-label="Fortschritt"></nav>
+    </div>
+  </section>
+
+  <!-- 3) Abschluss -->
+  <footer class="outro">
+    <h2>Ich liebe dich ♥</h2>
+    <p>Auf viele weitere Jahre voller Momente wie diese.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
