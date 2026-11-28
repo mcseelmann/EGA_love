@@ -8,22 +8,22 @@ const slides = [
   {
     bild: "img/01.jpg",
     titel: "Unser erstes gemeinsames Bild 📸",
-    text: "",
+    text: "Müde und kaputt aber glücklich",
   },
     {
     bild: "img/02.jpg",
     titel: "Dinnernight in Ubud 🍽️",
-    text: "",
+    text: "Bebek mit meinem Baby",
   },
   {
     bild: "img/03.jpg",
     titel: "Rock n' Roll in Sanur 🤘",
-    text: "",
+    text: "Let's rock all night long! 🎸",
   },
   {
     bild: "img/04.jpg",
     titel: "Where is it??? Bali! 🌴",
-    text: "",
+    text: "Wunderschöner Sonnenuntergang mit einer wunderschönen Frau",
   },
       {
     bild: "img/05.jpg",
@@ -38,17 +38,17 @@ const slides = [
     {
     bild: "img/07.jpg",
     titel: "Unser erstes gemeinsames Weihnachtsfest 🎄",
-    text: "",
+    text: "und alle haben sich gefreut dass du da bist ❤️",
   },
   {
     bild: "img/08.jpg",
     titel: "Unser erstes gemeinsames Silvester 🎆",
-    text: "",
+    text: "Alle Trauben geschafft für einen guten Start ins neue Jahr",
   },
   {
     bild: "img/09.JPG",
     titel: "Du und ich 💑",
-    text: "",
+    text: "Ich kann es kaum erwarten, dass wir uns wiedersehen!",
   },
 ];
 
